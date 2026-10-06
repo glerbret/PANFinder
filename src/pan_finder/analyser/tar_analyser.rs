@@ -108,22 +108,18 @@ fn check_tar_file<T: std::io::Read>(
             }
         };
 
-        match check_inc_file(patterns_list, config, &mut inc_file) {
-            Ok(pan_found) => {
-                if !pan_found.is_empty() {
-                    results.pan_found_per_subfiles.push(SubFileAnalyseResult {
-                        subfilename: inc_file
-                            .header()
-                            .path()
-                            .unwrap()
-                            .to_str()
-                            .unwrap()
-                            .to_string(),
-                        pan_found,
-                    });
-                }
-            }
-            Err(err) => return Err(err),
+        let pan_found = check_inc_file(patterns_list, config, &mut inc_file)?;
+        if !pan_found.is_empty() {
+            results.pan_found_per_subfiles.push(SubFileAnalyseResult {
+                subfilename: inc_file
+                    .header()
+                    .path()
+                    .unwrap()
+                    .to_str()
+                    .unwrap()
+                    .to_string(),
+                pan_found,
+            });
         }
     }
 

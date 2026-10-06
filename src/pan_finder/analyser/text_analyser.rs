@@ -23,7 +23,7 @@ pub fn analyse_text_file(
             ),
             pan_found_per_subfiles: Vec::new(),
         }),
-        Err(err) => Err(format!("Error reading text file: {err}",)),
+        Err(err) => Err(format!("Error reading text file: {err}")),
     }
 }
 

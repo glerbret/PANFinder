@@ -26,7 +26,7 @@ pub fn analyse_bz2_file(
             let read_size = match decoder.read_to_end(&mut buffer) {
                 Ok(size) => size,
                 Err(err) => {
-                    return Err(format!("Error reading bz2 file: {err}",));
+                    return Err(format!("Error reading bz2 file: {err}"));
                 }
             };
 

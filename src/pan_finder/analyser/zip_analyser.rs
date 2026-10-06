@@ -49,16 +49,13 @@ pub fn analyse_zip_file(
                         }
                     };
 
-                    match check_inc_file(patterns_list, config, inc_file.name(), data, size) {
-                        Ok(pan_found) => {
-                            if !pan_found.is_empty() {
-                                results.pan_found_per_subfiles.push(SubFileAnalyseResult {
-                                    subfilename: inc_file.name().to_string(),
-                                    pan_found,
-                                });
-                            }
-                        }
-                        Err(err) => return Err(err),
+                    let pan_found =
+                        check_inc_file(patterns_list, config, inc_file.name(), data, size)?;
+                    if !pan_found.is_empty() {
+                        results.pan_found_per_subfiles.push(SubFileAnalyseResult {
+                            subfilename: inc_file.name().to_string(),
+                            pan_found,
+                        });
                     }
                 }
             }
