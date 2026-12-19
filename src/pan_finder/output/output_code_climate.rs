@@ -1,4 +1,3 @@
-use chrono::{DateTime, Local};
 use hmac_sha512::Hash;
 use serde_json::json;
 use std::fs::File;
@@ -11,7 +10,7 @@ use crate::pan_finder::config::Configuration;
 
 pub fn output_code_climate(
     result: &AnalyseResult,
-    analyse_datetime: &DateTime<Local>,
+    analyse_datetime: &jiff::civil::DateTime,
     config: &Configuration,
 ) -> Result<(), Error> {
     let mut file = build_filename(analyse_datetime, config)?;
@@ -37,11 +36,11 @@ pub fn output_code_climate(
 }
 
 fn build_filename(
-    analyse_datetime: &DateTime<Local>,
+    analyse_datetime: &jiff::civil::DateTime,
     config: &Configuration,
 ) -> Result<File, Error> {
     let filename = if config.code_climate_filename.is_empty() {
-        &format!("PANFinder_{}.json", analyse_datetime.format("%Y%m%d%H%M%S"))
+        &format!("PANFinder_{}.json", analyse_datetime.strftime("%Y%m%d%H%M%S"))
     } else {
         &config.code_climate_filename
     };

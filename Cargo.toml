@@ -11,13 +11,13 @@ keywords = ["payment card", "PCI DSS"]
 
 [dependencies]
 bzip2 = "0.6.1"
-chrono = "0.4.46"
 clap = { version = "4.6", features = ["derive"] }
 colored = "3.1"
 flate2 = "1.1.11"
 hex = "0.4.3"
 hmac-sha512 = "1.1"
 indicatif = "0.18.6"
+jiff = "1"
 luhn = "1.0"
 pdf_oxide = "0.3.78"
 regex = "1.13"

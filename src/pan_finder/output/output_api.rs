@@ -1,5 +1,3 @@
-use chrono::{DateTime, Local};
-
 use crate::pan_finder::analyser::AnalyseResult;
 use crate::pan_finder::config::Configuration;
 use crate::pan_finder::output::output_code_climate::output_code_climate;
@@ -9,7 +7,7 @@ use crate::pan_finder::output::output_text::output_text;
 
 pub fn output_result(
     result: &AnalyseResult,
-    analyse_datetime: DateTime<Local>,
+    analyse_datetime: jiff::civil::DateTime,
     config: &Configuration,
 ) {
     if config.output_console {

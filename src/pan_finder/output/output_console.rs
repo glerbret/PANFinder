@@ -1,4 +1,3 @@
-use chrono::{DateTime, Local};
 use colored::Colorize;
 
 use crate::pan_finder::analyser::AnalyseResult;
@@ -6,7 +5,7 @@ use crate::pan_finder::config::Configuration;
 
 pub fn output_console(
     result: &AnalyseResult,
-    analyse_datetime: &DateTime<Local>,
+    analyse_datetime: &jiff::civil::DateTime,
     config: &Configuration,
 ) {
     output_header(result, analyse_datetime, config);
@@ -17,14 +16,14 @@ pub fn output_console(
 
 fn output_header(
     result: &AnalyseResult,
-    analyse_datetime: &DateTime<Local>,
+    analyse_datetime: &jiff::civil::DateTime,
     config: &Configuration,
 ) {
     println!("================================================================================");
     println!(
         "Result of analyse of \"{}\" at {}",
         config.search_dir,
-        analyse_datetime.format("%Y-%m-%d %H:%M:%S")
+        analyse_datetime.strftime("%Y-%m-%d %H:%M:%S")
     );
     println!("================================================================================");
     println!();

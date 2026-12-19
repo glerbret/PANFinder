@@ -1,4 +1,3 @@
-use chrono::{DateTime, Local};
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::io::Error;
@@ -9,7 +8,7 @@ use crate::pan_finder::config::Configuration;
 
 pub fn output_text(
     result: &AnalyseResult,
-    analyse_datetime: &DateTime<Local>,
+    analyse_datetime: &jiff::civil::DateTime,
     config: &Configuration,
 ) -> Result<(), Error> {
     let mut file = build_filename(analyse_datetime, config)?;
@@ -21,11 +20,11 @@ pub fn output_text(
 }
 
 fn build_filename(
-    analyse_datetime: &DateTime<Local>,
+    analyse_datetime: &jiff::civil::DateTime,
     config: &Configuration,
 ) -> Result<File, Error> {
     let filename = if config.text_filename.is_empty() {
-        &format!("PANFinder_{}.txt", analyse_datetime.format("%Y%m%d%H%M%S"))
+        &format!("PANFinder_{}.txt", analyse_datetime.strftime("%Y%m%d%H%M%S"))
     } else {
         &config.text_filename
     };
@@ -37,7 +36,7 @@ fn build_filename(
 
 fn output_header(
     result: &AnalyseResult,
-    analyse_datetime: &DateTime<Local>,
+    analyse_datetime: &jiff::civil::DateTime,
     config: &Configuration,
     file: &mut File,
 ) -> Result<(), Error> {
@@ -49,7 +48,7 @@ fn output_header(
         file,
         "Result of analyse of \"{}\" at {}",
         config.search_dir,
-        analyse_datetime.format("%Y-%m-%d %H:%M:%S")
+        analyse_datetime.strftime("%Y-%m-%d %H:%M:%S")
     )?;
     writeln!(
         file,

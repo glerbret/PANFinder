@@ -1,4 +1,3 @@
-use chrono::{DateTime, Local};
 use rust_xlsxwriter::{Color, Format, FormatAlign, FormatBorder, Workbook, XlsxError};
 use std::path::Path;
 
@@ -7,7 +6,7 @@ use crate::pan_finder::config::Configuration;
 
 pub fn output_excel(
     result: &AnalyseResult,
-    analyse_datetime: &DateTime<Local>,
+    analyse_datetime: &jiff::civil::DateTime,
     config: &Configuration,
 ) -> Result<(), XlsxError> {
     let mut workbook = Workbook::new();
@@ -29,9 +28,9 @@ pub fn output_excel(
     Ok(())
 }
 
-fn build_filename(analyse_datetime: &DateTime<Local>, config: &Configuration) -> String {
+fn build_filename(analyse_datetime: &jiff::civil::DateTime, config: &Configuration) -> String {
     if config.code_climate_filename.is_empty() {
-        format!("PANFinder_{}.xlsx", analyse_datetime.format("%Y%m%d%H%M%S"))
+        format!("PANFinder_{}.xlsx", analyse_datetime.strftime("%Y%m%d%H%M%S"))
     } else {
         config.code_climate_filename.clone()
     }
