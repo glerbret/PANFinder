@@ -43,17 +43,17 @@ pub fn analyse_zip_file(
                         Err(err) => {
                             return Err(format!(
                                 "Error reading included file {}: {}",
-                                inc_file.name(),
+                                inc_file.name().unwrap(),
                                 err
                             ));
                         }
                     };
 
                     let pan_found =
-                        check_inc_file(patterns_list, config, inc_file.name(), data, size)?;
+                        check_inc_file(patterns_list, config, &inc_file.name().unwrap(), data, size)?;
                     if !pan_found.is_empty() {
                         results.pan_found_per_subfiles.push(SubFileAnalyseResult {
-                            subfilename: inc_file.name().to_string(),
+                            subfilename: inc_file.name().unwrap().to_string(),
                             pan_found,
                         });
                     }
